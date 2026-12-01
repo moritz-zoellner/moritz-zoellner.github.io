@@ -2,22 +2,11 @@
 
 // Toggle between light and dark theme settings.
 let toggleThemeSetting = () => {
-  let themeSetting = determineThemeSetting();
-  if (themeSetting == "dark") {
-    setThemeSetting("light");
-  } else {
-    setThemeSetting("dark");
-  }
-};
-
-// Change the theme setting and apply the theme.
-let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
-
-  document.documentElement.setAttribute("data-theme-setting", themeSetting);
-
+  pageTheme = determineComputedTheme() === "dark" ? "light" : "dark";
   applyTheme();
 };
+
+let pageTheme = null;
 
 // Apply the computed dark or light theme to the website.
 let applyTheme = () => {
@@ -55,6 +44,7 @@ let applyTheme = () => {
   }
 
   document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.setAttribute("data-theme-setting", theme);
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -250,25 +240,14 @@ let transTheme = () => {
   }, 260);
 };
 
-// Determine the expected state of the theme toggle, which can be "dark" or "light".
-// Default is "light".
-let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
-  if (themeSetting != "dark" && themeSetting != "light") {
-    themeSetting = "light";
-  }
-  return themeSetting;
-};
-
-// Determine the computed theme, which can be "dark" or "light".
-let determineComputedTheme = () => {
-  return determineThemeSetting();
-};
+let determineComputedTheme = () =>
+  pageTheme ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
 let initTheme = () => {
-  let themeSetting = determineThemeSetting();
-
-  setThemeSetting(themeSetting);
+  applyTheme();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (pageTheme === null) applyTheme();
+  });
 
   // Add event listener to the theme toggle button.
   document.addEventListener("DOMContentLoaded", function () {

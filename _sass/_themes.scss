@@ -6,6 +6,7 @@
 
 :root {
   color-scheme: light;
+  --preprint-badge-bg: #a3a8ae;
   --global-bg-color: #{v.$white-color};
   --global-code-bg-color: rgba(47, 111, 159, 0.06);
   --global-text-color: #{v.$black-color};
@@ -75,6 +76,7 @@
 }
 
 html[data-theme="dark"] {
+  --preprint-badge-bg: #626871;
   color-scheme: dark;
   --global-bg-color: #{v.$grey-color-dark};
   --global-code-bg-color: #{v.$code-bg-color-dark};

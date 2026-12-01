@@ -4,5 +4,8 @@
 "DELFI":
   color: "#758a63"
 
+"Preprint":
+  color: "var(--preprint-badge-bg)"
+
 "Under Submission":
   color: "#7f8794"
