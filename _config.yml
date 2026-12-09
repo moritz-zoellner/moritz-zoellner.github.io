@@ -10,7 +10,7 @@ contact_note: >
   You can even add a little note about which of these is the best way to reach you.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Personal website of Moritz Zoellner, graduate student in Computer Science at Purdue University working on robot learning and embodied AI.
-footer_name: "Moritz Zöllner"
+footer_name: "Moritz Zoellner"
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a> theme.
 keywords: robot-learning, machine-learning, embodied-ai, physical-ai # add your own keywords or leave empty
@@ -101,7 +101,7 @@ serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
 og_image: # The site-wide (default for all links) Open Graph preview image
 person_schema:
-  name: Moritz Zöllner
+  name: Moritz Zoellner
   alternate_name: Moritz Zoellner
   affiliation: Purdue University
   same_as:
