@@ -88,7 +88,9 @@
           {% endfor %}
         {%- endif -%}
 
-        {%- if forloop.length > 1 -%}
+        {%- if entry.key == 'zoellner2026latch' -%}
+          {%- unless forloop.first -%}{{ ', ' }}{%- endunless -%}
+        {%- elsif forloop.length > 1 -%}
           {% if forloop.first == false -%}
             {%- if forloop.length > 2 %}, {% elsif forloop.length == 2 %}  {% endif %}
           {%- endif %}
