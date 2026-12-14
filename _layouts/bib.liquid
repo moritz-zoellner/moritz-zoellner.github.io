@@ -35,7 +35,29 @@
           <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
         {% endif %}
       {% endif %}
-      {% if entry.preview %}
+      {% if entry.preview_video %}
+        <a href="{{ entry.preview_video | relative_url }}" data-video-zoom="{{ entry.key }}-video" aria-label="Enlarge tower assembly video" style="display: block; cursor: zoom-in;">
+          <video
+            class="preview img-fluid z-depth-1 rounded"
+            aria-hidden="true"
+            autoplay
+            loop
+            muted
+            playsinline
+            style="display: block; width: 100%; pointer-events: none;"
+            {% if entry.preview %}
+              poster="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
+            {% endif %}
+          >
+            <source src="{{ entry.preview_video | relative_url }}" type="video/mp4">
+          </video>
+        </a>
+        <dialog id="{{ entry.key }}-video" class="publication-video-dialog" aria-label="Tower assembly video">
+          <button type="button" aria-label="Close enlarged video">×</button>
+          <video controls playsinline preload="none" src="{{ entry.preview_video | relative_url }}"></video>
+        </dialog>
+        <script defer src="{{ '/assets/js/publication-video.js' | relative_url | bust_file_cache }}"></script>
+      {% elsif entry.preview %}
         {% if entry.preview contains '://' %}
           <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
         {% else %}

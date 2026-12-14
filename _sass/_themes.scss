@@ -4,6 +4,36 @@
 @use "variables" as v;
 @use "sass:color";
 
+.publication-video-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  width: min(820px, 90vw, 115vh);
+}
+
+.publication-video-dialog::backdrop {
+  background: color-mix(in srgb, var(--global-bg-color) 92%, transparent);
+  cursor: zoom-out;
+}
+
+.publication-video-dialog video {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.publication-video-dialog button {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  color: var(--global-text-color);
+  border: none;
+  background: transparent;
+  font-size: 1.7rem;
+  cursor: pointer;
+}
+
 :root {
   color-scheme: light;
   --preprint-badge-bg: #a3a8ae;
